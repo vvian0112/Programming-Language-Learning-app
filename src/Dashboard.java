@@ -63,6 +63,10 @@ public class Dashboard extends JFrame {
             button.setMaximumSize(new Dimension(180, 45));
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
 
+            if (item.equals("Quiz")) {
+                button.addActionListener(e -> openQuiz());   // Member 2: opens the Quiz Module
+            }
+
             sidebar.add(button);
             sidebar.add(Box.createVerticalStrut(10));
         }
@@ -183,6 +187,18 @@ public class Dashboard extends JFrame {
         card.add(valueLabel);
 
         return card;
+    }
+
+    // Open the Quiz Module (Member 2) in its own phone-sized window
+    private void openQuiz() {
+        ScoreStorage storage = new FileScoreStorage("scores.txt");
+        QuizManager manager = new QuizManager(QuestionBank.getQuestions(), storage);
+        JDialog dialog = new JDialog(this, "Quiz", true);
+        dialog.setContentPane(new QuizPanel(manager, storage));
+        dialog.pack();
+        dialog.setResizable(false);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }
 
     // Run application
