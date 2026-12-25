@@ -4,6 +4,9 @@ import java.awt.*;
 
 public class Dashboard extends JFrame {
 
+    private JLabel pointsValueLabel;
+    private JLabel starsValueLabel;
+
     // Colour palette
     private final Color PINK = Color.decode("#FB699F");
     private final Color SOFT_PINK = Color.decode("#FE9FC6");
@@ -11,6 +14,8 @@ public class Dashboard extends JFrame {
     private final Color GREEN = Color.decode("#4ADD82");
     private final Color WHITE = Color.decode("#FFFFFF");
     private final Color DARK = Color.decode("#333333");
+    // Member 3: Gamification Module
+    private final Gamification gamification = new Gamification();
 
     public Dashboard() {
 
@@ -24,6 +29,7 @@ public class Dashboard extends JFrame {
         // Add sidebar and dashboard content
         add(createSidebar(), BorderLayout.WEST);
         add(createMainContent(), BorderLayout.CENTER);
+        refreshGamificationDisplay();
     }
 
     // Sidebar navigation
@@ -44,11 +50,11 @@ public class Dashboard extends JFrame {
         sidebar.add(Box.createVerticalStrut(45));
 
         String[] menuItems = {
-            "Dashboard",
-            "Learning",
-            "Quiz",
-            "Rewards",
-            "My Progress"
+                "Dashboard",
+                "Learning",
+                "Quiz",
+                "Rewards",
+                "My Progress"
         };
 
         for (String item : menuItems) {
@@ -64,7 +70,7 @@ public class Dashboard extends JFrame {
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
 
             if (item.equals("Quiz")) {
-                button.addActionListener(e -> openQuiz());   // Member 2: opens the Quiz Module
+                button.addActionListener(e -> openQuiz()); // Member 2: opens the Quiz Module
             }
 
             sidebar.add(button);
@@ -105,20 +111,20 @@ public class Dashboard extends JFrame {
         main.add(header, BorderLayout.NORTH);
 
         // Summary cards
-        JPanel cards = new JPanel(new GridLayout(1, 3, 15, 15));
+        JPanel cards = new JPanel(new GridLayout(1, 4, 15, 15));
         cards.setOpaque(false);
 
         cards.add(createCard("Lessons Completed", "0 / 10", PINK));
         cards.add(createCard("Quiz Score", "0%", GREEN));
-        cards.add(createCard("Total Points", "0 ⭐", SOFT_PINK));
+        cards.add(createCard("Total Points", "0 ★", SOFT_PINK));
+        cards.add(createCard("Total Stars", "0 ★", GREEN));
 
         // Learning progress
         JPanel progressPanel = new JPanel();
         progressPanel.setBackground(WHITE);
         progressPanel.setLayout(new BoxLayout(progressPanel, BoxLayout.Y_AXIS));
         progressPanel.setBorder(
-            BorderFactory.createEmptyBorder(25, 25, 25, 25)
-        );
+                BorderFactory.createEmptyBorder(25, 25, 25, 25));
 
         JLabel progressTitle = new JLabel("Your Learning Progress");
         progressTitle.setFont(new Font("Arial", Font.BOLD, 19));
@@ -139,8 +145,7 @@ public class Dashboard extends JFrame {
         continueButton.setFocusPainted(false);
         continueButton.setFont(new Font("Arial", Font.BOLD, 14));
         continueButton.setBorder(
-            BorderFactory.createEmptyBorder(12, 20, 12, 20)
-        );
+                BorderFactory.createEmptyBorder(12, 20, 12, 20));
 
         progressPanel.add(progressTitle);
         progressPanel.add(Box.createVerticalStrut(20));
@@ -168,19 +173,27 @@ public class Dashboard extends JFrame {
         card.setBackground(WHITE);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(
-            BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 5, 0, 0, accent),
-                BorderFactory.createEmptyBorder(20, 15, 20, 15)
-            )
-        );
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 5, 0, 0, accent),
+                        BorderFactory.createEmptyBorder(20, 15, 20, 15)));
 
         JLabel titleLabel = new JLabel(title);
         titleLabel.setFont(new Font("Arial", Font.PLAIN, 13));
         titleLabel.setForeground(DARK);
 
         JLabel valueLabel = new JLabel(value);
-        valueLabel.setFont(new Font("Arial", Font.BOLD, 25));
+        valueLabel.setFont(new Font("Segoe UI Symbol", Font.BOLD, 25));
         valueLabel.setForeground(accent);
+
+        // Store the Total Points label for later updates
+        // Store Gamification labels for later updates
+        if (title.equals("Total Points")) {
+            pointsValueLabel = valueLabel;
+        }
+
+        if (title.equals("Total Stars")) {
+            starsValueLabel = valueLabel;
+        }
 
         card.add(titleLabel);
         card.add(Box.createVerticalStrut(15));
@@ -189,16 +202,22 @@ public class Dashboard extends JFrame {
         return card;
     }
 
+    private void refreshGamificationDisplay() {
+        pointsValueLabel.setText(gamification.getTotalPoints() + " ★");
+        starsValueLabel.setText(gamification.getTotalStars() + " ★");
+    }
+
     // Open the Quiz Module (Member 2) in its own phone-sized window
     private void openQuiz() {
         ScoreStorage storage = new FileScoreStorage("scores.txt");
         QuizManager manager = new QuizManager(QuestionBank.getQuestions(), storage);
         JDialog dialog = new JDialog(this, "Quiz", true);
-        dialog.setContentPane(new QuizPanel(manager, storage));
+        dialog.setContentPane(new QuizPanel(manager, storage, gamification));
         dialog.pack();
         dialog.setResizable(false);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
+        refreshGamificationDisplay();
     }
 
     // Run application
