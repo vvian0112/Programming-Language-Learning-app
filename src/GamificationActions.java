@@ -1,6 +1,5 @@
-// Main class for the Gamification Elements.
+// Gamification Elements.
 // Creator: Vivian Ostavia (101298)
-// Tester: 
 
 import java.util.List;
 
