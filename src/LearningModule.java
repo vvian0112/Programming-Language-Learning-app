@@ -2,8 +2,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.io.File;
-import uk.co.caprica.vlcj.player.component.EmbeddedMediaPlayerComponent;
+
 public class LearningModule extends JFrame {
 
     // Colour palette
@@ -27,19 +26,7 @@ public class LearningModule extends JFrame {
         "Classes and Objects",
         "Inheritance"
     };
-    // Video files for each lesson
-    private final String[] videoFiles = {
-        "resources/Videos/Lesson 1.mp4",
-        "resources/Videos/lesson2.mp4",
-        "resources/Videos/lesson3.mp4",
-        "resources/Videos/lesson 4.mp4",
-        "resources/Videos/lesson 5.mp4",
-        "resources/Videos/lesson 6.mp4",
-        "resources/Videos/lesson7.mp4",
-        "resources/Videos/lesson 8.mp4",
-        "resources/Videos/lesson 9.mp4",
-        "resources/Videos/lesson10.mp4"
-    };
+
     private final String[] explanations = {
         "Java is a high-level, object-oriented programming language. " +
         "It is used to develop desktop, web and mobile applications. " +
@@ -200,15 +187,10 @@ public class LearningModule extends JFrame {
     private JTextArea outputArea;
     private JButton previousButton;
     private JButton nextButton;
-    private JButton playVideoButton;
-    private JButton pauseVideoButton;
-    private JButton stopVideoButton;
-    private EmbeddedMediaPlayerComponent mediaPlayerComponent;
-    private JPanel videoPanel;
     private JPanel visualPanel;
 
     public LearningModule() {
-        mediaPlayerComponent = new EmbeddedMediaPlayerComponent();
+
         setTitle("Java Learning Module");
         setSize(850, 750);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -293,53 +275,6 @@ public class LearningModule extends JFrame {
 
         content.add(visualPanel);
         content.add(Box.createVerticalStrut(12));
-
-        // Lesson Video Section
-        content.add(createSectionTitle("Lesson Video"));
-        videoPanel = new JPanel(new BorderLayout());
-        videoPanel.setBackground(Color.BLACK);
-        videoPanel.setPreferredSize(new Dimension(700, 300));
-        videoPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 300));
-        videoPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-    // Add video screen
-    videoPanel.add(mediaPlayerComponent, BorderLayout.CENTER);
-
-    // Video controls at the bottom
-    JPanel videoControls = new JPanel(
-    new FlowLayout(FlowLayout.CENTER, 15, 8)
-);
-    videoControls.setBackground(Color.BLACK);
-
-    // Play button
-    playVideoButton = new JButton("▶ Play");
-    styleButton(playVideoButton);
-    playVideoButton.addActionListener(e -> playLessonVideo());
-
-    // Pause button
-    pauseVideoButton = new JButton("Ⅱ Pause");
-    styleButton(pauseVideoButton);
-    pauseVideoButton.addActionListener(e ->
-    mediaPlayerComponent.mediaPlayer().controls().pause()
-);
-
-    // Stop button
-    stopVideoButton = new JButton("■ Stop");
-    styleButton(stopVideoButton);
-    stopVideoButton.addActionListener(e ->
-    mediaPlayerComponent.mediaPlayer().controls().stop()
-);
-
-    // Add buttons
-    videoControls.add(playVideoButton);
-    videoControls.add(pauseVideoButton);
-    videoControls.add(stopVideoButton);
-
-    // Place controls inside video panel
-    videoPanel.add(videoControls, BorderLayout.SOUTH);
-
-    content.add(videoPanel);
-    content.add(Box.createVerticalStrut(15));
 
         // Java code
         content.add(createSectionTitle("Java Code Example"));
@@ -508,9 +443,6 @@ public class LearningModule extends JFrame {
 
     // Display selected lesson
     private void displayLesson() {
-        if (mediaPlayerComponent != null) {
-    mediaPlayerComponent.mediaPlayer().controls().stop();
-    }
 
         lessonTitle.setText(
             "Lesson " + (currentLesson + 1) + ": " +
@@ -567,47 +499,6 @@ public class LearningModule extends JFrame {
         visualPanel.revalidate();
         visualPanel.repaint();
     }
-
-    // Play the video for the selected lesson
-    private void playLessonVideo() {
-
-    try {
-        // Get the video for the selected lesson
-        File video = new File(videoFiles[currentLesson]);
-
-        // Check whether the video exists
-        if (!video.exists()) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Video not found:\n" + video.getAbsolutePath(),
-                "Video Error",
-                JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
-
-        // Stop the previous video
-        mediaPlayerComponent.mediaPlayer().controls().stop();
-
-        // Play the selected lesson video
-        mediaPlayerComponent.mediaPlayer().media().play(
-            video.getAbsolutePath()
-        );
-
-        System.out.println(
-            "Playing Lesson " + (currentLesson + 1) +
-            ": " + video.getAbsolutePath()
-        );
-
-    } catch (Exception ex) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Unable to play video: " + ex.getMessage(),
-            "Playback Error",
-            JOptionPane.ERROR_MESSAGE
-        );
-    }
-}
 
     // Run Learning Module independently for testing
     public static void main(String[] args) {
