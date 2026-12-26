@@ -235,21 +235,25 @@ public class LearningModule extends JFrame {
 
         private JPanel createHeader() {
 
-                JPanel header = new JPanel(new BorderLayout());
+                JPanel header = new JPanel();
+                header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
                 header.setBackground(PINK);
                 header.setBorder(
-                                BorderFactory.createEmptyBorder(18, 25, 18, 25));
+                                BorderFactory.createEmptyBorder(10, 12, 10, 12));
 
                 JLabel heading = new JLabel("Java Learning Centre");
-                heading.setFont(new Font("Arial", Font.BOLD, 23));
+                heading.setFont(new Font("Arial", Font.BOLD, 18));
                 heading.setForeground(WHITE);
+                heading.setAlignmentX(Component.CENTER_ALIGNMENT);
 
                 progressLabel = new JLabel();
                 progressLabel.setForeground(WHITE);
-                progressLabel.setFont(new Font("Arial", Font.BOLD, 14));
+                progressLabel.setFont(new Font("Arial", Font.BOLD, 12));
+                progressLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-                header.add(heading, BorderLayout.WEST);
-                header.add(progressLabel, BorderLayout.EAST);
+                header.add(heading);
+                header.add(Box.createVerticalStrut(5));
+                header.add(progressLabel);
 
                 return header;
         }
@@ -260,10 +264,10 @@ public class LearningModule extends JFrame {
                 content.setBackground(BLUSH);
                 content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
                 content.setBorder(
-                                BorderFactory.createEmptyBorder(15, 25, 15, 25));
+                                BorderFactory.createEmptyBorder(10, 12, 10, 12));
 
                 lessonTitle = new JLabel();
-                lessonTitle.setFont(new Font("Arial", Font.BOLD, 23));
+                lessonTitle.setFont(new Font("Arial", Font.BOLD, 17));
                 lessonTitle.setForeground(DARK);
                 lessonTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -284,7 +288,7 @@ public class LearningModule extends JFrame {
                 explanationArea = createTextArea(4);
                 explanationArea.setLineWrap(true);
                 explanationArea.setWrapStyleWord(true);
-                explanationArea.setFont(new Font("Arial", Font.PLAIN, 14));
+                explanationArea.setFont(new Font("Arial", Font.PLAIN, 12));
 
                 content.add(createTextPanel(explanationArea, 100));
                 content.add(Box.createVerticalStrut(12));
@@ -295,8 +299,8 @@ public class LearningModule extends JFrame {
                 visualPanel = new JPanel(new BorderLayout());
                 visualPanel.setBackground(WHITE);
                 visualPanel.setBorder(BorderFactory.createLineBorder(SOFT_PINK, 1));
-                visualPanel.setPreferredSize(new Dimension(700, 220));
-                visualPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 220));
+                visualPanel.setPreferredSize(new Dimension(310, 130));
+                visualPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 130));
                 visualPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
                 content.add(visualPanel);
@@ -306,8 +310,8 @@ public class LearningModule extends JFrame {
                 content.add(createSectionTitle("Lesson Video"));
                 videoPanel = new JPanel(new BorderLayout());
                 videoPanel.setBackground(Color.BLACK);
-                videoPanel.setPreferredSize(new Dimension(700, 300));
-                videoPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 300));
+                videoPanel.setPreferredSize(new Dimension(310, 180));
+                videoPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 180));
                 videoPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
                 // Add video screen
@@ -319,18 +323,21 @@ public class LearningModule extends JFrame {
                 videoControls.setBackground(Color.BLACK);
 
                 // Play button
-                playVideoButton = new JButton("▶ Play");
+                playVideoButton = new JButton("\u25B6 Play");
                 styleButton(playVideoButton);
+                playVideoButton.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 12));
                 playVideoButton.addActionListener(e -> playLessonVideo());
 
                 // Pause button
-                pauseVideoButton = new JButton("Ⅱ Pause");
+                pauseVideoButton = new JButton("\u23F8 Pause");
                 styleButton(pauseVideoButton);
+                pauseVideoButton.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 12));
                 pauseVideoButton.addActionListener(e -> mediaPlayerComponent.mediaPlayer().controls().pause());
 
                 // Stop button
-                stopVideoButton = new JButton("■ Stop");
+                stopVideoButton = new JButton("\u25A0 Stop");
                 styleButton(stopVideoButton);
+                stopVideoButton.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 12));
                 stopVideoButton.addActionListener(e -> mediaPlayerComponent.mediaPlayer().controls().stop());
 
                 // Add buttons
@@ -348,7 +355,7 @@ public class LearningModule extends JFrame {
                 content.add(createSectionTitle("Java Code Example"));
 
                 codeArea = createTextArea(8);
-                codeArea.setFont(new Font("Consolas", Font.PLAIN, 13));
+                codeArea.setFont(new Font("Consolas", Font.PLAIN, 11));
                 codeArea.setBackground(Color.decode("#282A36"));
                 codeArea.setForeground(Color.decode("#F8F8F2"));
 
@@ -359,7 +366,7 @@ public class LearningModule extends JFrame {
                 content.add(createSectionTitle("Expected Output"));
 
                 outputArea = createTextArea(2);
-                outputArea.setFont(new Font("Consolas", Font.PLAIN, 13));
+                outputArea.setFont(new Font("Consolas", Font.PLAIN, 11));
                 outputArea.setBackground(Color.decode("#F0FFF5"));
 
                 content.add(createTextPanel(outputArea, 65));
@@ -387,7 +394,7 @@ public class LearningModule extends JFrame {
 
         private JTextArea createTextArea(int rows) {
 
-                JTextArea area = new JTextArea(rows, 50);
+                JTextArea area = new JTextArea(rows, 25);
                 area.setEditable(false);
                 area.setLineWrap(true);
                 area.setWrapStyleWord(true);
@@ -399,7 +406,7 @@ public class LearningModule extends JFrame {
         private JPanel createTextPanel(JTextArea area, int height) {
 
                 JScrollPane scroll = new JScrollPane(area);
-                scroll.setPreferredSize(new Dimension(700, height));
+                scroll.setPreferredSize(new Dimension(310, height));
                 scroll.setMaximumSize(
                                 new Dimension(Integer.MAX_VALUE, height));
                 scroll.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -458,7 +465,7 @@ public class LearningModule extends JFrame {
 
                 navigation.setBackground(WHITE);
                 navigation.setBorder(
-                                BorderFactory.createEmptyBorder(15, 25, 15, 25));
+                                BorderFactory.createEmptyBorder(8, 12, 8, 12));
 
                 previousButton = new JButton("← Previous");
                 nextButton = new JButton("Next →");
@@ -499,12 +506,33 @@ public class LearningModule extends JFrame {
 
         private void styleButton(JButton button) {
 
-                button.setBackground(PINK);
-                button.setForeground(WHITE);
-                button.setFont(new Font("Arial", Font.BOLD, 14));
+                button.setBackground(WHITE);
+                button.setForeground(PINK);
+                button.setFont(new Font("Arial", Font.BOLD, 11));
+
                 button.setFocusPainted(false);
-                button.setBorder(
-                                BorderFactory.createEmptyBorder(12, 25, 12, 25));
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                button.setOpaque(true);
+                button.setBorderPainted(true);
+
+                button.setBorder(BorderFactory.createCompoundBorder(
+                                BorderFactory.createLineBorder(PINK, 1),
+                                BorderFactory.createEmptyBorder(7, 12, 7, 12)));
+
+                // Hover effect
+                button.addMouseListener(new MouseAdapter() {
+                        @Override
+                        public void mouseEntered(MouseEvent e) {
+                                button.setBackground(PINK);
+                                button.setForeground(WHITE);
+                        }
+
+                        @Override
+                        public void mouseExited(MouseEvent e) {
+                                button.setBackground(WHITE);
+                                button.setForeground(PINK);
+                        }
+                });
         }
 
         // Display selected lesson
@@ -547,7 +575,7 @@ public class LearningModule extends JFrame {
 
                 if (originalIcon.getIconWidth() > 0) {
                         Image scaledImage = originalIcon.getImage().getScaledInstance(
-                                        700, 210, Image.SCALE_SMOOTH);
+                                        300, 120, Image.SCALE_SMOOTH);
                         JLabel imageLabel = new JLabel(new ImageIcon(scaledImage));
                         imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
                         visualPanel.add(imageLabel, BorderLayout.CENTER);
