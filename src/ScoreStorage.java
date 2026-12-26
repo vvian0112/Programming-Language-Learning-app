@@ -6,7 +6,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /** INTERFACE: how quiz scores are saved and loaded. Any storage (text file, database) can implement it. */
 public interface ScoreStorage {
@@ -27,5 +29,45 @@ public interface ScoreStorage {
             }
         });
         return all.size() > count ? new ArrayList<>(all.subList(0, count)) : all;
+    }
+
+    /** Every result of one user, newest first. */
+    default List<QuizResult> getResultsForUser(String name) throws IOException {
+        List<QuizResult> mine = new ArrayList<>();
+        for (QuizResult r : loadResults()) {
+            if (r.getPlayerName().equalsIgnoreCase(name.trim())) {
+                mine.add(r);
+            }
+        }
+        Collections.reverse(mine);                     // the file is oldest first
+        Collections.sort(mine, new Comparator<QuizResult>() {
+            @Override
+            public int compare(QuizResult a, QuizResult b) {
+                return b.getDate().compareTo(a.getDate());   // dates are yyyy-MM-dd
+            }
+        });
+        return mine;
+    }
+
+    /** The best result of each user (highest percentage, newest if tied), best first, at most limit entries. */
+    default List<QuizResult> getBestPerUser(int limit) throws IOException {
+        Map<String, QuizResult> best = new LinkedHashMap<>();
+        for (QuizResult r : loadResults()) {
+            String key = r.getPlayerName().toLowerCase();
+            QuizResult old = best.get(key);
+            if (old == null
+                    || r.getPercentage() > old.getPercentage()
+                    || (r.getPercentage() == old.getPercentage() && r.getDate().compareTo(old.getDate()) >= 0)) {
+                best.put(key, r);
+            }
+        }
+        List<QuizResult> list = new ArrayList<>(best.values());
+        Collections.sort(list, new Comparator<QuizResult>() {
+            @Override
+            public int compare(QuizResult a, QuizResult b) {
+                return Double.compare(b.getPercentage(), a.getPercentage());
+            }
+        });
+        return list.size() > limit ? new ArrayList<>(list.subList(0, limit)) : list;
     }
 }
