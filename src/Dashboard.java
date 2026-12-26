@@ -63,9 +63,17 @@ public class Dashboard extends JFrame {
             button.setMaximumSize(new Dimension(180, 45));
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-            if (item.equals("Quiz")) {
-                button.addActionListener(e -> openQuiz());   // Member 2: opens the Quiz Module
-            }
+         
+        if (item.equals("Quiz")) {
+        button.addActionListener(e -> openQuiz());
+    }   
+
+        if (item.equals("Learning")) {
+         button.addActionListener(e -> {
+        new LearningModule().setVisible(true);
+        dispose();
+    });
+    }
 
             sidebar.add(button);
             sidebar.add(Box.createVerticalStrut(10));
@@ -133,14 +141,20 @@ public class Dashboard extends JFrame {
         progressBar.setBackground(BLUSH);
         progressBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
 
-        JButton continueButton = new JButton("Continue Learning");
-        continueButton.setBackground(PINK);
-        continueButton.setForeground(WHITE);
-        continueButton.setFocusPainted(false);
-        continueButton.setFont(new Font("Arial", Font.BOLD, 14));
-        continueButton.setBorder(
-            BorderFactory.createEmptyBorder(12, 20, 12, 20)
-        );
+       JButton continueButton = new JButton("Continue Learning");
+       continueButton.setBackground(PINK);
+       continueButton.setForeground(WHITE);
+       continueButton.setFocusPainted(false);
+       continueButton.setFont(new Font("Arial", Font.BOLD, 14));
+       continueButton.setBorder(
+       BorderFactory.createEmptyBorder(12, 20, 12, 20)
+);
+
+// Open Learning Module when clicked
+continueButton.addActionListener(e -> {
+    new LearningModule().setVisible(true);
+    dispose();
+});
 
         progressPanel.add(progressTitle);
         progressPanel.add(Box.createVerticalStrut(20));
