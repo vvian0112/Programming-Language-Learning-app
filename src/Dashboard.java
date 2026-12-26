@@ -72,7 +72,7 @@ public class Dashboard extends JFrame {
         header.add(Box.createVerticalStrut(5));
         header.add(subtitle);
 
-        return header;
+            return header;
     }
 
     // Main content
@@ -136,7 +136,6 @@ public class Dashboard extends JFrame {
         styleMainButton(continueButton);
 
         continueButton.addActionListener(e -> openLearning());
-
         progressPanel.add(progressTitle);
         progressPanel.add(Box.createVerticalStrut(12));
         progressPanel.add(progressText);
