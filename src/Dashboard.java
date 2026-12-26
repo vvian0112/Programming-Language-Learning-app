@@ -12,6 +12,12 @@ public class Dashboard extends JFrame {
     private final Color WHITE = Color.decode("#FFFFFF");
     private final Color DARK = Color.decode("#333333");
 
+    // Quiz Module (Member 2). No login yet, so results are saved as "Player".
+    private final String username = "Player";
+    private final ScoreStorage scoreStorage = new FileScoreStorage("scores.txt");
+    private LeaderboardPanel leaderboard;
+    private JLabel quizScoreLabel;
+
     public Dashboard() {
 
         // Main window
@@ -117,7 +123,9 @@ public class Dashboard extends JFrame {
         cards.setOpaque(false);
 
         cards.add(createCard("Lessons Completed", "0 / 10", PINK));
-        cards.add(createCard("Quiz Score", "0%", GREEN));
+        JPanel quizCard = createCard("Quiz Score", latestQuizScore(), GREEN);
+        quizScoreLabel = (JLabel) quizCard.getComponent(2);
+        cards.add(quizCard);
         cards.add(createCard("Total Points", "0 ⭐", SOFT_PINK));
 
         // Learning progress
@@ -170,6 +178,9 @@ continueButton.addActionListener(e -> {
         center.add(cards, BorderLayout.NORTH);
         center.add(progressPanel, BorderLayout.CENTER);
 
+        leaderboard = new LeaderboardPanel(scoreStorage);
+        center.add(leaderboard, BorderLayout.SOUTH);
+
         main.add(center, BorderLayout.CENTER);
 
         return main;
@@ -205,14 +216,29 @@ continueButton.addActionListener(e -> {
 
     // Open the Quiz Module (Member 2) in its own phone-sized window
     private void openQuiz() {
-        ScoreStorage storage = new FileScoreStorage("scores.txt");
-        QuizManager manager = new QuizManager(QuestionBank.getQuestions(), storage);
+        QuizManager manager = new QuizManager(QuestionBank.getQuestions(), scoreStorage);
         JDialog dialog = new JDialog(this, "Quiz", true);
-        dialog.setContentPane(new QuizPanel(manager, storage));
+        dialog.setContentPane(new QuizPanel(manager, scoreStorage, username));
         dialog.pack();
         dialog.setResizable(false);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
+
+        leaderboard.refresh();
+        quizScoreLabel.setText(latestQuizScore());
+    }
+
+    // Latest quiz percentage of the logged-in user
+    private String latestQuizScore() {
+        try {
+            java.util.List<QuizResult> mine = scoreStorage.getResultsForUser(username);
+            if (!mine.isEmpty()) {
+                return Math.round(mine.get(0).getPercentage()) + "%";
+            }
+        } catch (java.io.IOException e) {
+            // keep 0% if the scores cannot be read
+        }
+        return "0%";
     }
 
     // Run application
