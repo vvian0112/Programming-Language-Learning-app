@@ -15,166 +15,166 @@ public class LearningModule extends JFrame {
 
     // Lesson data
     private final String[] titles = {
-        "Introduction to Java",
-        "Java Variables",
-        "Java Data Types",
-        "Java Operators",
-        "Conditional Statements",
-        "Loops",
-        "Arrays",
-        "Methods",
-        "Classes and Objects",
-        "Inheritance"
+            "Introduction to Java",
+            "Java Variables",
+            "Java Data Types",
+            "Java Operators",
+            "Conditional Statements",
+            "Loops",
+            "Arrays",
+            "Methods",
+            "Classes and Objects",
+            "Inheritance"
     };
 
     private final String[] explanations = {
-        "Java is a high-level, object-oriented programming language. " +
-        "It is used to develop desktop, web and mobile applications. " +
-        "Java programs run using the Java Virtual Machine (JVM).",
+            "Java is a high-level, object-oriented programming language. " +
+                    "It is used to develop desktop, web and mobile applications. " +
+                    "Java programs run using the Java Virtual Machine (JVM).",
 
-        "A variable is a named storage location used to hold data. " +
-        "In Java, variables must be declared with a data type and a name.",
+            "A variable is a named storage location used to hold data. " +
+                    "In Java, variables must be declared with a data type and a name.",
 
-        "Java provides different data types to store information. " +
-        "Common primitive types include int, double, char and boolean.",
+            "Java provides different data types to store information. " +
+                    "Common primitive types include int, double, char and boolean.",
 
-        "Operators are symbols used to perform operations on values. " +
-        "Java supports arithmetic, comparison and logical operators.",
+            "Operators are symbols used to perform operations on values. " +
+                    "Java supports arithmetic, comparison and logical operators.",
 
-        "Conditional statements allow a program to make decisions. " +
-        "The if, else if and else statements execute code based on conditions.",
+            "Conditional statements allow a program to make decisions. " +
+                    "The if, else if and else statements execute code based on conditions.",
 
-        "Loops are used to repeat a block of code. " +
-        "Java provides for, while and do-while loops.",
+            "Loops are used to repeat a block of code. " +
+                    "Java provides for, while and do-while loops.",
 
-        "An array stores multiple values of the same data type " +
-        "in a single variable. Array elements are accessed using indexes.",
+            "An array stores multiple values of the same data type " +
+                    "in a single variable. Array elements are accessed using indexes.",
 
-        "A method is a reusable block of code that performs a task. " +
-        "Methods can accept parameters and return values.",
+            "A method is a reusable block of code that performs a task. " +
+                    "Methods can accept parameters and return values.",
 
-        "A class is a blueprint for creating objects. " +
-        "An object is an instance of a class containing data and behaviour.",
+            "A class is a blueprint for creating objects. " +
+                    "An object is an instance of a class containing data and behaviour.",
 
-        "Inheritance allows one class to acquire the fields and methods " +
-        "of another class. Java uses the extends keyword."
+            "Inheritance allows one class to acquire the fields and methods " +
+                    "of another class. Java uses the extends keyword."
     };
 
     private final String[] examples = {
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        System.out.println(\"Hello, Java!\");\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        System.out.println(\"Hello, Java!\");\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        String name = \"Yash\";\n" +
-        "        int age = 20;\n" +
-        "        System.out.println(name);\n" +
-        "        System.out.println(age);\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        String name = \"Yash\";\n" +
+                    "        int age = 20;\n" +
+                    "        System.out.println(name);\n" +
+                    "        System.out.println(age);\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        int age = 20;\n" +
-        "        double price = 12.50;\n" +
-        "        char grade = 'A';\n" +
-        "        boolean passed = true;\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        int age = 20;\n" +
+                    "        double price = 12.50;\n" +
+                    "        char grade = 'A';\n" +
+                    "        boolean passed = true;\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        int a = 10;\n" +
-        "        int b = 5;\n" +
-        "        System.out.println(a + b);\n" +
-        "        System.out.println(a - b);\n" +
-        "        System.out.println(a * b);\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        int a = 10;\n" +
+                    "        int b = 5;\n" +
+                    "        System.out.println(a + b);\n" +
+                    "        System.out.println(a - b);\n" +
+                    "        System.out.println(a * b);\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        int mark = 80;\n" +
-        "        if (mark >= 50) {\n" +
-        "            System.out.println(\"Pass\");\n" +
-        "        } else {\n" +
-        "            System.out.println(\"Fail\");\n" +
-        "        }\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        int mark = 80;\n" +
+                    "        if (mark >= 50) {\n" +
+                    "            System.out.println(\"Pass\");\n" +
+                    "        } else {\n" +
+                    "            System.out.println(\"Fail\");\n" +
+                    "        }\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        for (int i = 1; i <= 5; i++) {\n" +
-        "            System.out.println(i);\n" +
-        "        }\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        for (int i = 1; i <= 5; i++) {\n" +
+                    "            System.out.println(i);\n" +
+                    "        }\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        int[] numbers = {10, 20, 30};\n" +
-        "        System.out.println(numbers[0]);\n" +
-        "        System.out.println(numbers[1]);\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        int[] numbers = {10, 20, 30};\n" +
+                    "        System.out.println(numbers[0]);\n" +
+                    "        System.out.println(numbers[1]);\n" +
+                    "    }\n" +
+                    "}",
 
-        "public class Main {\n" +
-        "    static int add(int a, int b) {\n" +
-        "        return a + b;\n" +
-        "    }\n" +
-        "    public static void main(String[] args) {\n" +
-        "        System.out.println(add(5, 3));\n" +
-        "    }\n" +
-        "}",
+            "public class Main {\n" +
+                    "    static int add(int a, int b) {\n" +
+                    "        return a + b;\n" +
+                    "    }\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        System.out.println(add(5, 3));\n" +
+                    "    }\n" +
+                    "}",
 
-        "class Student {\n" +
-        "    String name;\n" +
-        "    void study() {\n" +
-        "        System.out.println(\"Studying Java\");\n" +
-        "    }\n" +
-        "}\n" +
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        Student s = new Student();\n" +
-        "        s.name = \"Yash\";\n" +
-        "        s.study();\n" +
-        "    }\n" +
-        "}",
+            "class Student {\n" +
+                    "    String name;\n" +
+                    "    void study() {\n" +
+                    "        System.out.println(\"Studying Java\");\n" +
+                    "    }\n" +
+                    "}\n" +
+                    "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        Student s = new Student();\n" +
+                    "        s.name = \"Yash\";\n" +
+                    "        s.study();\n" +
+                    "    }\n" +
+                    "}",
 
-        "class Animal {\n" +
-        "    void eat() {\n" +
-        "        System.out.println(\"Eating\");\n" +
-        "    }\n" +
-        "}\n" +
-        "class Dog extends Animal {\n" +
-        "    void bark() {\n" +
-        "        System.out.println(\"Barking\");\n" +
-        "    }\n" +
-        "}\n" +
-        "public class Main {\n" +
-        "    public static void main(String[] args) {\n" +
-        "        Dog dog = new Dog();\n" +
-        "        dog.eat();\n" +
-        "        dog.bark();\n" +
-        "    }\n" +
-        "}"
+            "class Animal {\n" +
+                    "    void eat() {\n" +
+                    "        System.out.println(\"Eating\");\n" +
+                    "    }\n" +
+                    "}\n" +
+                    "class Dog extends Animal {\n" +
+                    "    void bark() {\n" +
+                    "        System.out.println(\"Barking\");\n" +
+                    "    }\n" +
+                    "}\n" +
+                    "public class Main {\n" +
+                    "    public static void main(String[] args) {\n" +
+                    "        Dog dog = new Dog();\n" +
+                    "        dog.eat();\n" +
+                    "        dog.bark();\n" +
+                    "    }\n" +
+                    "}"
     };
 
     private final String[] outputs = {
-        "Hello, Java!",
-        "Yash\n20",
-        "age = 20\nprice = 12.5\ngrade = A\npassed = true",
-        "15\n5\n50",
-        "Pass",
-        "1\n2\n3\n4\n5",
-        "10\n20",
-        "8",
-        "Studying Java",
-        "Eating\nBarking"
+            "Hello, Java!",
+            "Yash\n20",
+            "age = 20\nprice = 12.5\ngrade = A\npassed = true",
+            "15\n5\n50",
+            "Pass",
+            "1\n2\n3\n4\n5",
+            "10\n20",
+            "8",
+            "Studying Java",
+            "Eating\nBarking"
     };
 
     private int currentLesson = 0;
@@ -192,11 +192,13 @@ public class LearningModule extends JFrame {
     public LearningModule() {
 
         setTitle("Java Learning Module");
-        setSize(850, 750);
+        // setSize(360, 640);
+        // setResizable(false);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null);
+        // setLocationRelativeTo(null);
         setLayout(new BorderLayout(15, 15));
         getContentPane().setBackground(BLUSH);
+        AppConfig.applyWindowSettings(this);
 
         add(createHeader(), BorderLayout.NORTH);
         add(createLessonContent(), BorderLayout.CENTER);
@@ -210,8 +212,7 @@ public class LearningModule extends JFrame {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(PINK);
         header.setBorder(
-            BorderFactory.createEmptyBorder(18, 25, 18, 25)
-        );
+                BorderFactory.createEmptyBorder(18, 25, 18, 25));
 
         JLabel heading = new JLabel("Java Learning Centre");
         heading.setFont(new Font("Arial", Font.BOLD, 23));
@@ -233,8 +234,7 @@ public class LearningModule extends JFrame {
         content.setBackground(BLUSH);
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBorder(
-            BorderFactory.createEmptyBorder(15, 25, 15, 25)
-        );
+                BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
         lessonTitle = new JLabel();
         lessonTitle.setFont(new Font("Arial", Font.BOLD, 23));
@@ -333,15 +333,13 @@ public class LearningModule extends JFrame {
         JScrollPane scroll = new JScrollPane(area);
         scroll.setPreferredSize(new Dimension(700, height));
         scroll.setMaximumSize(
-            new Dimension(Integer.MAX_VALUE, height)
-        );
+                new Dimension(Integer.MAX_VALUE, height));
         scroll.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(WHITE);
         panel.setBorder(
-            BorderFactory.createLineBorder(SOFT_PINK, 1)
-        );
+                BorderFactory.createLineBorder(SOFT_PINK, 1));
         panel.add(scroll, BorderLayout.CENTER);
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -353,23 +351,22 @@ public class LearningModule extends JFrame {
 
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(
-            RenderingHints.KEY_ANTIALIASING,
-            RenderingHints.VALUE_ANTIALIAS_ON
-        );
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
 
         int width = visualPanel.getWidth();
 
         String[] visuals = {
-            "Java Source Code  →  Compiler  →  JVM  →  Output",
-            "Variable Name  →  Data Type  →  Stored Value",
-            "int  |  double  |  char  |  boolean",
-            "Addition (+)  |  Subtraction (-)  |  Multiplication (*)",
-            "Condition  →  TRUE / FALSE  →  Action",
-            "Start  →  Condition  →  Repeat  →  End",
-            "Index 0  →  10     Index 1  →  20     Index 2  →  30",
-            "Method Call  →  Parameters  →  Result",
-            "Class Blueprint  →  Object Instance",
-            "Parent Class  →  Child Class"
+                "Java Source Code  →  Compiler  →  JVM  →  Output",
+                "Variable Name  →  Data Type  →  Stored Value",
+                "int  |  double  |  char  |  boolean",
+                "Addition (+)  |  Subtraction (-)  |  Multiplication (*)",
+                "Condition  →  TRUE / FALSE  →  Action",
+                "Start  →  Condition  →  Repeat  →  End",
+                "Index 0  →  10     Index 1  →  20     Index 2  →  30",
+                "Method Call  →  Parameters  →  Result",
+                "Class Blueprint  →  Object Instance",
+                "Parent Class  →  Child Class"
         };
 
         g2.setColor(PINK);
@@ -389,13 +386,11 @@ public class LearningModule extends JFrame {
     private JPanel createNavigation() {
 
         JPanel navigation = new JPanel(
-            new BorderLayout(15, 10)
-        );
+                new BorderLayout(15, 10));
 
         navigation.setBackground(WHITE);
         navigation.setBorder(
-            BorderFactory.createEmptyBorder(15, 25, 15, 25)
-        );
+                BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
         previousButton = new JButton("← Previous");
         nextButton = new JButton("Next →");
@@ -415,12 +410,10 @@ public class LearningModule extends JFrame {
                 currentLesson++;
                 displayLesson();
             } else {
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Congratulations! You have completed all 10 lessons!",
-                    "Learning Completed",
-                    JOptionPane.INFORMATION_MESSAGE
-                );
+                AppMessage.show(
+                        this,
+                        "Congratulations! You have completed all lessons!",
+                        "Learning Completed");
             }
         });
 
@@ -437,38 +430,33 @@ public class LearningModule extends JFrame {
         button.setFont(new Font("Arial", Font.BOLD, 14));
         button.setFocusPainted(false);
         button.setBorder(
-            BorderFactory.createEmptyBorder(12, 25, 12, 25)
-        );
+                BorderFactory.createEmptyBorder(12, 25, 12, 25));
     }
 
     // Display selected lesson
     private void displayLesson() {
 
         lessonTitle.setText(
-            "Lesson " + (currentLesson + 1) + ": " +
-            titles[currentLesson]
-        );
+                "Lesson " + (currentLesson + 1) + ": " +
+                        titles[currentLesson]);
 
         explanationArea.setText(explanations[currentLesson]);
         codeArea.setText(examples[currentLesson]);
         outputArea.setText(outputs[currentLesson]);
 
         progressLabel.setText(
-            "Lesson " + (currentLesson + 1) + " of 10"
-        );
+                "Lesson " + (currentLesson + 1) + " of 10");
 
         progressBar.setValue(currentLesson + 1);
         progressBar.setString(
-            (currentLesson + 1) + " / 10 Lessons"
-        );
+                (currentLesson + 1) + " / 10 Lessons");
 
         previousButton.setEnabled(currentLesson > 0);
 
         nextButton.setText(
-            currentLesson == titles.length - 1
-                ? "Finish ✓"
-                : "Next →"
-        );
+                currentLesson == titles.length - 1
+                        ? "Finish ✓"
+                        : "Next →");
 
         updateLessonImage();
     }
@@ -482,16 +470,14 @@ public class LearningModule extends JFrame {
 
         if (originalIcon.getIconWidth() > 0) {
             Image scaledImage = originalIcon.getImage().getScaledInstance(
-                700, 210, Image.SCALE_SMOOTH
-            );
+                    700, 210, Image.SCALE_SMOOTH);
             JLabel imageLabel = new JLabel(new ImageIcon(scaledImage));
             imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
             visualPanel.add(imageLabel, BorderLayout.CENTER);
         } else {
             JLabel fallback = new JLabel(
-                "Image not found: " + imagePath,
-                SwingConstants.CENTER
-            );
+                    "Image not found: " + imagePath,
+                    SwingConstants.CENTER);
             fallback.setForeground(DARK);
             visualPanel.add(fallback, BorderLayout.CENTER);
         }
