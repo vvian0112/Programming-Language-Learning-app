@@ -1,5 +1,7 @@
-// Main class for the Gamification Elements.
-// Creator: Vivian Ostavia (101298)
+// Programming Language Learning App - Gamification Module (TMF 2954 Project)
+// Creator: Member 3 (Vivian Ostavia, 101298)
+// Purpose: Manages gamification features, including points, stars, badges,
+// lesson completion rewards, and quiz performance rewards.
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -14,16 +16,14 @@ public class Gamification implements GamificationActions, QuizListener {
     private int completedLessons;
     private final String DATA_FILE = "gamification.txt";
     private List<String> unlockedBadges;
-
-    // Tracks lessons already rewarded
     private Set<String> completedLessonIds;
 
     // Constructor
     public Gamification() {
+
         totalPoints = 0;
         totalStars = 0;
         completedLessons = 0;
-
         unlockedBadges = new ArrayList<>();
         completedLessonIds = new HashSet<>();
 
@@ -56,7 +56,6 @@ public class Gamification implements GamificationActions, QuizListener {
     }
 
     // Award quiz points and bonus points
-
     @Override
     public void processQuizResult(QuizResult result) {
 
@@ -65,10 +64,8 @@ public class Gamification implements GamificationActions, QuizListener {
         }
 
         double percentage = result.getPercentage();
-
         // Award quiz completion points
         totalPoints += 5;
-
         // Award bonus points
         if (percentage == 100) {
             totalPoints += 30;

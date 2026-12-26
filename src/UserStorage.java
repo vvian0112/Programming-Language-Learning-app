@@ -1,5 +1,7 @@
-// Creator: Vivian Ostavia (101298)
-// This class represents a user in the application, storing their username, email, and password hash
+// Programming Language Learning App - User Storage Module (TMF 2954 Project)
+// Creator: Member 3 (Vivian Ostavia, 101298)
+// Purpose: Manages user account storage, registration, login validation,
+// password hashing, and logout operations using a text file.
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -11,7 +13,6 @@ import java.util.List;
 public class UserStorage implements UserActions {
 
     private static final String FILE_NAME = "users.txt";
-
     private User currentUser;
 
     @Override
@@ -19,14 +20,12 @@ public class UserStorage implements UserActions {
         if (findUser(user.getUsername()) != null) {
             return false;
         }
-
         try (BufferedWriter writer = new BufferedWriter(
                 new FileWriter(FILE_NAME, true))) {
 
             writer.write(user.getUsername() + "," +
                     user.getEmail() + "," +
                     user.getPasswordHash());
-
             writer.newLine();
             return true;
 
@@ -45,7 +44,6 @@ public class UserStorage implements UserActions {
             currentUser = user;
             return user;
         }
-
         return null;
     }
 
@@ -53,11 +51,9 @@ public class UserStorage implements UserActions {
     public void logout() {
         currentUser = null;
     }
-
     public User getCurrentUser() {
         return currentUser;
     }
-
     public User findUser(String username) {
         try (BufferedReader reader = new BufferedReader(
                 new FileReader(FILE_NAME))) {
@@ -66,7 +62,6 @@ public class UserStorage implements UserActions {
 
             while ((line = reader.readLine()) != null) {
                 String[] data = line.split(",", -1);
-
                 if (data.length == 3 &&
                         data[0].equalsIgnoreCase(username)) {
                     return new User(data[0], data[1], data[2]);
@@ -84,12 +79,9 @@ public class UserStorage implements UserActions {
         try {
             MessageDigest digest =
                     MessageDigest.getInstance("SHA-256");
-
             byte[] hash = digest.digest(
                     password.getBytes(StandardCharsets.UTF_8));
-
             StringBuilder result = new StringBuilder();
-
             for (byte b : hash) {
                 result.append(String.format("%02x", b));
             }

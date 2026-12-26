@@ -1,3 +1,7 @@
+// Programming Language Learning App - Logout Module (TMF 2954 Project)
+// Creator: Member 3 (Vivian Ostavia, 101298)
+// Purpose: Provides a logout confirmation interface and allows users
+// to safely end their current session.
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -9,7 +13,6 @@ public class Logout {
     private static final Color SOFT_PINK = Color.decode("#FE9FC6");
     private static final Color DARK = Color.decode("#333333");
     private static final Color WHITE = Color.WHITE;
-
     public static void logout(JFrame currentWindow,
                               UserStorage userStorage) {
 
@@ -23,13 +26,11 @@ public class Logout {
 
         JPanel main = new JPanel(new BorderLayout(10, 12));
         main.setBackground(WHITE);
-
         main.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(SOFT_PINK, 1),
                 new EmptyBorder(15, 15, 12, 15)
         ));
 
-        // Title
         JLabel heading = new JLabel(
                 "Confirm Logout",
                 SwingConstants.CENTER
@@ -37,7 +38,6 @@ public class Logout {
         heading.setFont(new Font("Arial", Font.BOLD, 16));
         heading.setForeground(PINK);
 
-        // Message
         JTextArea message = new JTextArea(
                 "Are you sure you want to log out?"
         );
@@ -50,23 +50,17 @@ public class Logout {
         message.setFocusable(false);
         message.setOpaque(false);
         message.setHighlighter(null);
-
         JPanel messagePanel = new JPanel(new GridBagLayout());
         messagePanel.setBackground(WHITE);
         messagePanel.add(message);
-
-        // Buttons
         JButton yesButton = new JButton("Yes");
         JButton noButton = new JButton("No");
-
         styleButton(yesButton);
         styleButton(noButton);
-
         JPanel buttonPanel = new JPanel();
         buttonPanel.setBackground(WHITE);
         buttonPanel.add(yesButton);
         buttonPanel.add(noButton);
-
         main.add(heading, BorderLayout.NORTH);
         main.add(messagePanel, BorderLayout.CENTER);
         main.add(buttonPanel, BorderLayout.SOUTH);
@@ -74,16 +68,12 @@ public class Logout {
         yesButton.addActionListener(e -> {
 
             dialog.dispose();
-
             userStorage.logout();
-
             currentWindow.dispose();
-
             new Login().setVisible(true);
         });
 
         noButton.addActionListener(e -> dialog.dispose());
-
         dialog.setContentPane(main);
         dialog.getRootPane().setDefaultButton(noButton);
         dialog.setVisible(true);

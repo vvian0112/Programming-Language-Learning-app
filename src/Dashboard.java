@@ -1,6 +1,8 @@
-
-// Creator: Vivian Ostavia (101298)
-// Main dashboard for the Java Learning Application.
+// Programming Language Learning App - Dashboard Module (TMF 2954 Project)
+// Creator: Member 3 (Vivian Ostavia, 101298)
+// Purpose: Provides the main application dashboard, displaying learning
+// progress, quiz information, gamification points, stars, and navigation
+// to the Learning Module, Quiz Module, and Logout functionality.
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,10 +12,8 @@ public class Dashboard extends JFrame {
     private JLabel pointsValueLabel;
     private JLabel starsValueLabel;
     private JLabel welcomeLabel;
-
     private User currentUser;
     private UserStorage userStorage;
-
     // Colour palette
     private final Color PINK = Color.decode("#FB699F");
     private final Color SOFT_PINK = Color.decode("#FE9FC6");
@@ -22,7 +22,6 @@ public class Dashboard extends JFrame {
     private final Color WHITE = Color.WHITE;
     private final Color DARK = Color.decode("#333333");
     private final Color GREY = Color.decode("#888888");
-
     private final Gamification gamification = new Gamification();
 
     public Dashboard(User user, UserStorage storage) {
@@ -33,13 +32,10 @@ public class Dashboard extends JFrame {
         setTitle("Java Learning Application - Dashboard");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
-
         AppConfig.applyWindowSettings(this);
-
         add(createHeader(), BorderLayout.NORTH);
         add(createMainContent(), BorderLayout.CENTER);
         add(createBottomNavigation(), BorderLayout.SOUTH);
-
         refreshGamificationDisplay();
     }
 
@@ -51,21 +47,17 @@ public class Dashboard extends JFrame {
         header.setBackground(PINK);
         header.setBorder(BorderFactory.createEmptyBorder(
                 18, 18, 18, 18));
-
         JLabel logo = new JLabel("JAVA LEARNING");
         logo.setFont(new Font("Arial", Font.BOLD, 12));
         logo.setForeground(WHITE);
-
         welcomeLabel = new JLabel(
                 "Welcome, " + currentUser.getUsername() + "!");
         welcomeLabel.setFont(new Font("Arial", Font.BOLD, 22));
         welcomeLabel.setForeground(WHITE);
-
         JLabel subtitle = new JLabel(
                 "Ready to continue your Java journey?");
         subtitle.setFont(new Font("Arial", Font.PLAIN, 11));
         subtitle.setForeground(WHITE);
-
         header.add(logo);
         header.add(Box.createVerticalStrut(10));
         header.add(welcomeLabel);
@@ -83,7 +75,6 @@ public class Dashboard extends JFrame {
         main.setBackground(BLUSH);
         main.setBorder(BorderFactory.createEmptyBorder(
                 15, 15, 15, 15));
-
         // Section title
         JLabel overviewTitle = new JLabel("Your Overview");
         overviewTitle.setFont(new Font("Arial", Font.BOLD, 17));
@@ -98,7 +89,6 @@ public class Dashboard extends JFrame {
         cards.setBackground(BLUSH);
         cards.setMaximumSize(new Dimension(Integer.MAX_VALUE, 175));
         cards.setAlignmentX(Component.LEFT_ALIGNMENT);
-
         cards.add(createCard("Lessons", "0 / 10", PINK));
         cards.add(createCard("Quiz Score", "0%", GREEN));
         cards.add(createCard("Total Points", "0", SOFT_PINK));
@@ -120,21 +110,17 @@ public class Dashboard extends JFrame {
         JLabel progressTitle = new JLabel("Learning Progress");
         progressTitle.setFont(new Font("Arial", Font.BOLD, 15));
         progressTitle.setForeground(DARK);
-
         JLabel progressText = new JLabel("Overall Completion: 0%");
         progressText.setFont(new Font("Arial", Font.PLAIN, 12));
         progressText.setForeground(GREY);
-
         JProgressBar progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
         progressBar.setStringPainted(true);
         progressBar.setForeground(GREEN);
         progressBar.setBackground(BLUSH);
         progressBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 16));
-
         JButton continueButton = new JButton("Continue Learning");
         styleMainButton(continueButton);
-
         continueButton.addActionListener(e -> openLearning());
         progressPanel.add(progressTitle);
         progressPanel.add(Box.createVerticalStrut(12));
@@ -155,15 +141,12 @@ public class Dashboard extends JFrame {
         JPanel card = new JPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBackground(WHITE);
-
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 4, 0, 0, accent),
                 BorderFactory.createEmptyBorder(12, 10, 10, 8)));
-
         JLabel titleLabel = new JLabel(title);
         titleLabel.setFont(new Font("Arial", Font.PLAIN, 11));
         titleLabel.setForeground(GREY);
-
         JLabel valueLabel = new JLabel(value);
         valueLabel.setFont(new Font("Arial", Font.BOLD, 21));
         valueLabel.setForeground(accent);
@@ -196,7 +179,6 @@ public class Dashboard extends JFrame {
     }
 
     // Bottom navigation
-
     private JPanel createBottomNavigation() {
 
         JPanel navigation = new JPanel(new GridLayout(1, 4, 0, 0));
@@ -212,12 +194,10 @@ public class Dashboard extends JFrame {
         JButton logoutButton = createNavButton("↪", "Logout");
 
         dashboardButton.setForeground(PINK);
-
         learningButton.addActionListener(e -> openLearning());
         quizButton.addActionListener(e -> openQuiz());
         logoutButton.addActionListener(
                 e -> Logout.logout(this, userStorage));
-
         navigation.add(dashboardButton);
         navigation.add(learningButton);
         navigation.add(quizButton);
@@ -227,7 +207,6 @@ public class Dashboard extends JFrame {
     }
 
     // Navigation button styling
-
     private JButton createNavButton(String icon, String text) {
 
         JButton button = new JButton();
@@ -242,7 +221,6 @@ public class Dashboard extends JFrame {
         JLabel iconLabel = new JLabel(icon);
         iconLabel.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 20));
         iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-
         JLabel textLabel = new JLabel(text);
         textLabel.setFont(new Font("Arial", Font.BOLD, 11));
         textLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -261,7 +239,6 @@ public class Dashboard extends JFrame {
 
         pointsValueLabel.setText(
                 String.valueOf(gamification.getTotalPoints()));
-
         starsValueLabel.setText(
                 String.valueOf(gamification.getTotalStars()));
     }
@@ -277,16 +254,11 @@ public class Dashboard extends JFrame {
     private void openQuiz() {
 
         ScoreStorage storage = new FileScoreStorage("scores.txt");
-
         QuizManager manager = new QuizManager(QuestionBank.getQuestions(), storage);
-
         JDialog dialog = new JDialog(this, "Quiz", true);
-
         dialog.setContentPane(
                 new QuizPanel(manager, storage, gamification));
-
         AppConfig.applyDialogSettings(dialog);
-
         dialog.setVisible(true);
 
         refreshGamificationDisplay();
