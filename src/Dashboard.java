@@ -38,7 +38,13 @@ public class Dashboard extends JFrame {
         setLayout(new BorderLayout());
         AppConfig.applyWindowSettings(this);
         add(createHeader(), BorderLayout.NORTH);
-        add(createMainContent(), BorderLayout.CENTER);
+        // Scroll the main content so the leaderboard at the bottom can be reached
+        JScrollPane scroll = new JScrollPane(createMainContent());
+        scroll.setBorder(null);
+        scroll.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
+        scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        add(scroll, BorderLayout.CENTER);
         add(createBottomNavigation(), BorderLayout.SOUTH);
         refreshGamificationDisplay();
     }
