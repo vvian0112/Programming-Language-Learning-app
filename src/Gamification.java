@@ -1,56 +1,71 @@
+
 // Programming Language Learning App - Gamification Module (TMF 2954 Project)
-// Creator: Member 3 (Vivian Ostavia, 101298)
+// Creator: Vivian Ostavia (101298)
 // Purpose: Manages gamification features, including points, stars, badges,
-// lesson completion rewards, and quiz performance rewards.
+// lesson completion rewards, quiz performance rewards, and saved user progress.
 
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
 
 public class Gamification implements GamificationActions, QuizListener {
 
     private int totalPoints;
     private int totalStars;
     private int completedLessons;
-    private final String DATA_FILE = "gamification.txt";
-    private List<String> unlockedBadges;
-    private Set<String> completedLessonIds;
-
-    // Constructor
+    private final File dataFile;
+    private final List<String> unlockedBadges;
+    private final Set<String> completedLessonIds;
+    // Default constructor for independent testing
     public Gamification() {
+        this("default");
+    }
 
+    // Overloaded constructor for individual user progress
+    public Gamification(String username) {
+
+        if (username == null || username.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Username cannot be empty.");
+        }
+
+        String normalizedUsername = username.trim().toLowerCase(Locale.ROOT);
+        String encodedUsername = Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(
+                        normalizedUsername.getBytes(StandardCharsets.UTF_8));
+        dataFile = new File(
+                "gamification_" + encodedUsername + ".txt");
         totalPoints = 0;
         totalStars = 0;
         completedLessons = 0;
         unlockedBadges = new ArrayList<>();
         completedLessonIds = new HashSet<>();
-
         loadProgress();
-
     }
 
-    // Award 10 points for completing a new lesson
     @Override
     public void completeLesson(String lessonId) {
 
         if (lessonId == null || lessonId.trim().isEmpty()) {
             return;
         }
-
-        // Prevent duplicate lesson rewards
-        if (completedLessonIds.contains(lessonId)) {
+        String normalizedId = lessonId.trim();
+        if (!completedLessonIds.add(normalizedId)) {
             System.out.println("Lesson already completed!");
             return;
         }
 
-        completedLessonIds.add(lessonId);
-        completedLessons++;
+        completedLessons = completedLessonIds.size();
         totalPoints += 10;
-
         checkLessonBadges();
-
         System.out.println("Lesson completed! +10 points.");
         saveProgress();
     }
@@ -59,23 +74,30 @@ public class Gamification implements GamificationActions, QuizListener {
     @Override
     public void processQuizResult(QuizResult result) {
 
-        if (result == null || result.getTotal() <= 0) {
+        if (result == null
+                || result.getTotal() <= 0
+                || result.getCorrect() < 0
+                || result.getCorrect() > result.getTotal()) {
             return;
         }
 
         double percentage = result.getPercentage();
-        // Award quiz completion points
-        totalPoints += 5;
-        // Award bonus points
-        if (percentage == 100) {
-            totalPoints += 30;
-        } else if (percentage >= 80) {
-            totalPoints += 20;
+        if (Double.isNaN(percentage)
+                || Double.isInfinite(percentage)
+                || percentage < 0
+                || percentage > 100) {
+            return;
         }
 
-        // Calculate stars
-        int earnedStars = 0;
+        int earnedPoints = 5;
+        if (percentage >= 100) {
+            earnedPoints += 30;
+        } else if (percentage >= 80) {
+            earnedPoints += 20;
+        }
 
+        totalPoints += earnedPoints;
+        int earnedStars = 0;
         if (percentage >= 80) {
             earnedStars = 3;
         } else if (percentage >= 60) {
@@ -84,39 +106,64 @@ public class Gamification implements GamificationActions, QuizListener {
             earnedStars = 1;
         }
 
-        checkQuizBadges(percentage);
-
-        // Accumulate stars
         totalStars += earnedStars;
-
+        checkQuizBadges(percentage);
         System.out.println("Quiz completed!");
         System.out.println("Score: " + percentage + "%");
-        System.out.println("Points earned: " + (totalPoints));
+        System.out.println("Points earned: " + earnedPoints);
+        System.out.println("Total points: " + totalPoints);
         System.out.println("Stars earned: " + earnedStars);
         System.out.println("Total stars: " + totalStars);
-
         saveProgress();
     }
 
-    // Get total points
     @Override
     public int getTotalPoints() {
         return totalPoints;
     }
 
-    // Get total stars
     @Override
     public int getTotalStars() {
         return totalStars;
     }
 
-    // Get unlocked badges
+    public int getLevel() {
+        return Math.min(5, (totalPoints / 50) + 1);
+    }
+
+    public String getLevelTitle() {
+        switch (getLevel()) {
+            case 1:
+                return "Java Beginner";
+            case 2:
+                return "Java Learner";
+            case 3:
+                return "Java Explorer";
+            case 4:
+                return "Java Master";
+            case 5:
+                return "Java Champion";
+            default:
+                return "Java Beginner";
+        }
+    }
+
+    @Override
+    public int getCompletedLessons() {
+        return completedLessons;
+    }
+
     @Override
     public List<String> getUnlockedBadges() {
         return new ArrayList<>(unlockedBadges);
     }
 
-    // Receive notification when quiz is completed
+    public boolean isLessonCompleted(String lessonId) {
+
+        return lessonId != null
+                && completedLessonIds.contains(lessonId.trim());
+    }
+
     @Override
     public void onQuizFinished(QuizResult result) {
         processQuizResult(result);
@@ -127,11 +174,9 @@ public class Gamification implements GamificationActions, QuizListener {
         if (completedLessons >= 1) {
             unlockBadge("First Step");
         }
-
         if (completedLessons >= 5) {
             unlockBadge("Bookworm");
         }
-
         if (completedLessons >= 10) {
             unlockBadge("Java Explorer");
         }
@@ -142,8 +187,7 @@ public class Gamification implements GamificationActions, QuizListener {
         if (percentage >= 80) {
             unlockBadge("Quiz Master");
         }
-
-        if (percentage == 100) {
+        if (percentage >= 100) {
             unlockBadge("Perfect Star");
         }
     }
@@ -151,8 +195,8 @@ public class Gamification implements GamificationActions, QuizListener {
     private void unlockBadge(String badgeName) {
 
         if (!unlockedBadges.contains(badgeName)) {
-            unlockedBadges.add(badgeName);
 
+            unlockedBadges.add(badgeName);
             System.out.println("Congratulations!");
             System.out.println("Badge unlocked: " + badgeName);
         }
@@ -160,62 +204,93 @@ public class Gamification implements GamificationActions, QuizListener {
 
     private void saveProgress() {
 
-        try (PrintWriter writer = new PrintWriter(
-                new FileWriter(DATA_FILE))) {
-
-            writer.println(totalPoints);
-            writer.println(totalStars);
-            writer.println(completedLessons);
-
-            // Save completed lesson IDs
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                dataFile.toPath(),
+                StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING,
+                StandardOpenOption.WRITE)) {
+            writer.write(String.valueOf(totalPoints));
+            writer.newLine();
+            writer.write(String.valueOf(totalStars));
+            writer.newLine();
+            writer.write(String.valueOf(completedLessons));
+            writer.newLine();
             for (String lessonId : completedLessonIds) {
-                writer.println("LESSON:" + lessonId);
+                writer.write("LESSON:" + lessonId);
+                writer.newLine();
             }
 
-            // Save unlocked badges
             for (String badge : unlockedBadges) {
-                writer.println("BADGE:" + badge);
+                writer.write("BADGE:" + badge);
+                writer.newLine();
             }
 
         } catch (IOException e) {
-            System.out.println("Error saving gamification progress: "
-                    + e.getMessage());
+            System.out.println(
+                    "Error saving gamification progress: "
+                            + e.getMessage());
         }
     }
 
     private void loadProgress() {
 
-        File file = new File(DATA_FILE);
-
-        if (!file.exists()) {
+        if (!dataFile.exists()) {
             return;
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-
-            totalPoints = Integer.parseInt(reader.readLine());
-            totalStars = Integer.parseInt(reader.readLine());
-            completedLessons = Integer.parseInt(reader.readLine());
+        Set<String> loadedLessonIds = new HashSet<>();
+        List<String> loadedBadges = new ArrayList<>();
+        try (BufferedReader reader = Files.newBufferedReader(
+                dataFile.toPath(), StandardCharsets.UTF_8)) {
+            int loadedPoints = Integer.parseInt(reader.readLine());
+            int loadedStars = Integer.parseInt(reader.readLine());
+            int loadedLessons = Integer.parseInt(reader.readLine());
+            if (loadedPoints < 0
+                    || loadedStars < 0
+                    || loadedLessons < 0) {
+                throw new NumberFormatException(
+                        "Negative progress values are not allowed.");
+            }
 
             String line;
-
             while ((line = reader.readLine()) != null) {
 
                 if (line.startsWith("LESSON:")) {
-                    completedLessonIds.add(
-                            line.substring(7));
-                }
 
-                else if (line.startsWith("BADGE:")) {
-                    unlockedBadges.add(
-                            line.substring(6));
+                    String lessonId = line.substring(7).trim();
+                    if (!lessonId.isEmpty()) {
+                        loadedLessonIds.add(lessonId);
+                    }
+
+                } else if (line.startsWith("BADGE:")) {
+
+                    String badge = line.substring(6).trim();
+                    if (!badge.isEmpty()
+                            && !loadedBadges.contains(badge)) {
+                        loadedBadges.add(badge);
+                    }
                 }
             }
 
-        } catch (IOException | NumberFormatException e) {
-            System.out.println("Error loading gamification progress: "
-                    + e.getMessage());
+            if (loadedLessons != loadedLessonIds.size()) {
+                throw new IOException(
+                        "Saved lesson count does not match lesson records.");
+            }
+
+            totalPoints = loadedPoints;
+            totalStars = loadedStars;
+            completedLessons = loadedLessons;
+
+            completedLessonIds.addAll(loadedLessonIds);
+            unlockedBadges.addAll(loadedBadges);
+
+        } catch (IOException | NumberFormatException
+                | NullPointerException e) {
+
+            System.out.println(
+                    "Error loading gamification progress: "
+                            + e.getMessage());
         }
     }
-
 }

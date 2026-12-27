@@ -1,7 +1,5 @@
 // Programming Language Learning App - Quiz Module (TMF 2954 Project)
 // Creator: Member 2 (Noami Anak Zainie, 100135)
-// Tester : Member 3 (Vivian Ostavia, 101298)
-
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -23,6 +21,8 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import java.awt.Dialog;
+import javax.swing.JDialog;
 
 /**
  * The Quiz Module screen (phone size, 360 x 640). It can run alone (QuizApp)
@@ -206,6 +206,7 @@ public class QuizPanel extends JPanel {
         back.setForeground(Theme.TEXT);
         back.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         back.addActionListener(e -> confirmLeaveQuiz());
+
 
         JPanel buttons = new JPanel(new GridLayout(2, 1, 0, 6));
         buttons.setOpaque(false);
@@ -421,16 +422,63 @@ public class QuizPanel extends JPanel {
         cards.show(deck, SCORES);
     }
 
-    /** Ask before leaving a quiz in progress. Leaving does not save a score. */
+    /** Ask before leaving a quiz in progress. */
     private void confirmLeaveQuiz() {
-        int choice = JOptionPane.showConfirmDialog(
-                this,
-                "Leave the quiz? Your progress will be lost",
-                "Leave quiz",
-                JOptionPane.YES_NO_OPTION);
-        if (choice == JOptionPane.YES_OPTION) {
+
+        Window parentWindow = SwingUtilities.getWindowAncestor(this);
+
+        JDialog dialog = new JDialog(
+                parentWindow,
+                "Leave Quiz?",
+                Dialog.ModalityType.APPLICATION_MODAL);
+
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        dialog.setSize(320, 190);
+        dialog.setResizable(false);
+        dialog.setLayout(new BorderLayout(10, 10));
+
+        JPanel messagePanel = new JPanel(new BorderLayout());
+        messagePanel.setBackground(Theme.BACKGROUND);
+        messagePanel.setBorder(
+                BorderFactory.createEmptyBorder(20, 15, 10, 15));
+
+        JLabel message = new JLabel(
+                "<html><center>"
+                        + "<b>Are you sure you want to leave the quiz?</b>"
+                        + "<br><br>"
+                        + "Your current quiz progress will be lost."
+                        + "</center></html>",
+                SwingConstants.CENTER);
+
+        message.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        message.setForeground(Theme.TEXT);
+
+        messagePanel.add(message, BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 12, 0));
+        buttonPanel.setBackground(Theme.BACKGROUND);
+        buttonPanel.setBorder(
+                BorderFactory.createEmptyBorder(5, 20, 15, 20));
+
+        JButton yesButton = button("Yes, Leave");
+        JButton noButton = button("Stay");
+
+        yesButton.addActionListener(e -> {
+            dialog.dispose();
             leaveToDashboard();
-        }
+        });
+
+        noButton.addActionListener(e -> dialog.dispose());
+
+        buttonPanel.add(yesButton);
+        buttonPanel.add(noButton);
+
+        dialog.add(messagePanel, BorderLayout.CENTER);
+        dialog.add(buttonPanel, BorderLayout.SOUTH);
+
+        dialog.getRootPane().setDefaultButton(noButton);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }
 
     /**
