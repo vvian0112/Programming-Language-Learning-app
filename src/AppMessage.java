@@ -4,6 +4,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Displays customized popup messages for application notifications
 // and user feedback.
+// Tester: Noami
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

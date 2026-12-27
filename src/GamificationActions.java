@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Defines the operations for managing lesson completion, quiz results,
 // points, stars, and unlock badge
+// Tester: Yashini
 
 import java.util.List;
 

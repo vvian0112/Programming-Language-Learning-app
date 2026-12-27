@@ -3,6 +3,7 @@
 // TMF 2954 Project
 // Creator: Vivian Ostavia (101298)
 // Purpose: Centralizes application window dimensions and display settings
+// Tester: Noami 
 
 import java.awt.Dimension;
 import javax.swing.JFrame;

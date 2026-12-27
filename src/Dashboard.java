@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Provides the main application dashboard, displaying learning
 // progress, quiz information, gamification points, stars, and navigation.
+// Tester: Noami
 
 import javax.swing.*;
 import java.awt.*;

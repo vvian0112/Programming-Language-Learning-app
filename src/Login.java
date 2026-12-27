@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Provides the login interface and validates user credentials
 // to allow registered users to access the application.
+// Tester: Noami
 
 import javax.swing.*;
 import java.awt.*;

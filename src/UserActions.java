@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Defines the operations for user registration, login,
 // and logout.
+// Tester: Noami
 
 public interface UserActions {
 

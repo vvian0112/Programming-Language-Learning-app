@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298
 // Purpose: Provides a logout confirmation interface and allows users
 // to safely end their current session.
+// Tester: Noami
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
