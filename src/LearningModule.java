@@ -1,3 +1,8 @@
+// Programming Language Learning App - Learning Module (TMF 2954 Project)
+// Creator: YASHINII A/P SUKUMAR (102263)
+// Purpose: Provides Java programming lessons through explanations, code examples,
+// expected outputs, visual materials and lesson videos. It also tracks completed
+// lessons and awards points through the Gamification module.
 
 import javax.swing.*;
 import java.awt.*;
@@ -192,6 +197,7 @@ public class LearningModule extends JFrame {
         };
 
         private int currentLesson = 0;
+        private final Gamification gamification;
 
         private JLabel lessonTitle;
         private JLabel progressLabel;
@@ -208,15 +214,28 @@ public class LearningModule extends JFrame {
         private JPanel videoPanel;
         private JPanel visualPanel;
 
+        // Default constructor for independent testing
         public LearningModule() {
+                this(new Gamification("default"));
+        }
+
+        // Constructor using the logged-in user's Gamification object
+        public LearningModule(Gamification gamification) {
+
+                if (gamification == null) {
+                        throw new IllegalArgumentException(
+                                        "Gamification cannot be null.");
+                }
+
+                this.gamification = gamification;
+
                 mediaPlayerComponent = new EmbeddedMediaPlayerComponent();
+
                 setTitle("Java Learning Module");
-                // setSize(360, 640);
-                // setResizable(false);
                 setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-                // setLocationRelativeTo(null);
                 setLayout(new BorderLayout(15, 15));
                 getContentPane().setBackground(BLUSH);
+
                 AppConfig.applyWindowSettings(this);
 
                 addWindowListener(new WindowAdapter() {
@@ -231,6 +250,32 @@ public class LearningModule extends JFrame {
                 add(createNavigation(), BorderLayout.SOUTH);
 
                 displayLesson();
+        }
+
+        // Record completion of the current lesson
+        private void completeCurrentLesson() {
+
+                String lessonId = "Lesson-" + (currentLesson + 1);
+
+                gamification.completeLesson(lessonId);
+
+                updateProgressDisplay();
+        }
+
+        // Update lesson completion progress
+        private void updateProgressDisplay() {
+
+                int completed = Math.min(gamification.getCompletedLessons(), titles.length);
+                int percentage = (completed * 100) / titles.length;
+
+                progressLabel.setText(
+                                "Lesson " + (currentLesson + 1) + " of " + titles.length
+                                                + " | Completed: " + completed);
+
+                progressBar.setValue(completed);
+
+                progressBar.setString(
+                                completed + " / " + titles.length + " Lessons (" + percentage + "%)");
         }
 
         private JPanel createHeader() {
@@ -481,9 +526,14 @@ public class LearningModule extends JFrame {
                 });
 
                 nextButton.addActionListener(e -> {
+
+                        // Record the current lesson as completed
+                        completeCurrentLesson();
                         if (currentLesson < titles.length - 1) {
+
                                 currentLesson++;
                                 displayLesson();
+
                         } else {
                                 AppMessage.show(
                                                 this,
@@ -492,7 +542,6 @@ public class LearningModule extends JFrame {
 
                                 // Stop the video
                                 mediaPlayerComponent.mediaPlayer().controls().stop();
-
                                 // Close Learning Module
                                 dispose();
                         }

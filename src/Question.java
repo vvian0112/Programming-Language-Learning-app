@@ -1,6 +1,5 @@
 // Programming Language Learning App - Quiz Module (TMF 2954 Project)
 // Creator: Member 2 (Noami Anak Zainie, 100135)
-// Tester : Member 3 (Vivian Ostavia, 101298)
 
 /**
  * Abstract parent of every quiz question (ABSTRACTION + INHERITANCE).
