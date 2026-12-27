@@ -3,6 +3,7 @@
 // Purpose: Provides Java programming lessons through explanations, code examples,
 // expected outputs, visual materials and lesson videos. It also tracks completed
 // lessons and awards points through the Gamification module.
+// Tester: Noami
 
 import javax.swing.*;
 import java.awt.*;

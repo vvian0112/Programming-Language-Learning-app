@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Allows new users to create accounts by entering their username,
 // email address, and password.
+// Tester: Noami
 
 import javax.swing.*;
 import java.awt.*;

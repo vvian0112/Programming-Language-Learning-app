@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Represents a user account and stores user information,
 // including username, email address, and password hash.
+// Tester: Noami
 
 public final class User {
 

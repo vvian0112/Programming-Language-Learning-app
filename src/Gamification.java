@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Manages gamification features, including points, stars, badges,
 // lesson completion rewards, quiz performance rewards, and saved user progress.
+// Tester: Yashini
 
 import java.util.ArrayList;
 import java.util.Base64;

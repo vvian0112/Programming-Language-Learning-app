@@ -3,6 +3,7 @@
 // Creator: Vivian Ostavia (101298)
 // Purpose: Manages user account storage, registration, login validation,
 // password hashing, and logout operations using a text file.
+// Tester: Yashini
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
