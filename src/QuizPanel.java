@@ -9,17 +9,20 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Window;
 import java.io.IOException;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 /**
  * The Quiz Module screen (phone size, 360 x 640). It can run alone (QuizApp)
@@ -41,10 +44,10 @@ public class QuizPanel extends JPanel {
 
     private final Gamification gamification; // game
 
+    private final String playerName;
     private final CardLayout cards = new CardLayout();
     private final JPanel deck = new JPanel(cards);
 
-    private final JTextField nameField = new JTextField();
     private final JLabel progressLabel = new JLabel();
     private final JLabel typeLabel = new JLabel();
     private final JTextArea questionArea = text(18, Font.BOLD);
@@ -74,19 +77,43 @@ public class QuizPanel extends JPanel {
     // cards.show(deck, START);
     // }
 
-    public QuizPanel(QuizManager manager, ScoreStorage storage, Gamification gamification) {
+    public QuizPanel(QuizManager manager, ScoreStorage storage) {
+        this(manager, storage, "Player", null);
+    }
+
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            Gamification gamification) {
+        this(manager, storage, "Player", gamification);
+    }
+
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            String playerName) {
+        this(manager, storage, playerName, null);
+    }
+
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            String playerName, Gamification gamification) {
+
         this.manager = manager;
         this.storage = storage;
-
         this.gamification = gamification;
-        this.manager.addListener(gamification);
+
+        this.playerName = (playerName == null || playerName.trim().isEmpty())
+                ? "Player"
+                : playerName.trim();
+
+        if (this.gamification != null) {
+            this.manager.addListener(this.gamification);
+        }
 
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
+
         deck.add(buildStart(), START);
         deck.add(buildQuestion(), QUESTION);
         deck.add(buildResult(), RESULT);
         deck.add(buildScores(), SCORES);
+
         add(deck, BorderLayout.CENTER);
         cards.show(deck, START);
     }
@@ -103,33 +130,37 @@ public class QuizPanel extends JPanel {
         sub.setFont(new Font("SansSerif", Font.PLAIN, 15));
         sub.setForeground(Theme.TEXT);
         sub.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel ask = new JLabel("Your name:");
-        ask.setForeground(Theme.TEXT);
-        ask.setAlignmentX(Component.CENTER_ALIGNMENT);
-        nameField.setName("nameField");
-        nameField.setMaximumSize(new Dimension(260, 34));
-        nameField.setHorizontalAlignment(SwingConstants.CENTER);
+        JLabel who = new JLabel("Playing as " + playerName, SwingConstants.CENTER);
+        who.setName("playerLabel");
+        who.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        who.setForeground(Theme.TEXT);
+        who.setAlignmentX(Component.CENTER_ALIGNMENT);
         JButton start = button("Start Quiz");
         start.setName("startButton");
         start.addActionListener(e -> startQuiz());
-        JButton scores = button("High Scores");
-        scores.setName("scoresButton");
+        JButton scores = button("My Scores");
+        scores.setName("myScoresButton");
         scores.setBackground(Theme.ACCENT);
         scores.setForeground(Theme.TEXT);
-        scores.addActionListener(e -> showScores(START));
+        scores.addActionListener(e -> showMyScores(START));
+        JButton back = button("Back");
+        back.setName("startBackButton");
+        back.setBackground(Theme.ACCENT);
+        back.setForeground(Theme.TEXT);
+        back.addActionListener(e -> leaveToDashboard());
 
-        p.add(gap(80));
+        p.add(gap(70));
         p.add(title);
         p.add(gap(8));
         p.add(sub);
+        p.add(gap(16));
+        p.add(who);
         p.add(gap(50));
-        p.add(ask);
-        p.add(gap(6));
-        p.add(nameField);
-        p.add(gap(24));
         p.add(start);
         p.add(gap(12));
         p.add(scores);
+        p.add(gap(12));
+        p.add(back);
         return p;
     }
 
@@ -169,12 +200,23 @@ public class QuizPanel extends JPanel {
         nextButton.setName("nextButton");
         nextButton.setVisible(false);
         nextButton.addActionListener(e -> next());
+        JButton back = button("Back");
+        back.setName("questionBackButton");
+        back.setBackground(Theme.ACCENT);
+        back.setForeground(Theme.TEXT);
+        back.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        back.addActionListener(e -> confirmLeaveQuiz());
+
+        JPanel buttons = new JPanel(new GridLayout(2, 1, 0, 6));
+        buttons.setOpaque(false);
+        buttons.add(nextButton);
+        buttons.add(back);
 
         JPanel south = new JPanel(new BorderLayout(0, 6));
         south.setOpaque(false);
         south.add(feedbackLabel, BorderLayout.NORTH);
         south.add(explanationArea, BorderLayout.CENTER);
-        south.add(nextButton, BorderLayout.SOUTH);
+        south.add(buttons, BorderLayout.SOUTH);
 
         p.add(north, BorderLayout.NORTH);
         p.add(answerPanel, BorderLayout.CENTER);
@@ -208,26 +250,33 @@ public class QuizPanel extends JPanel {
         again.addActionListener(e -> {
             cards.show(deck, START);
         });
-        JButton scores = button("High Scores");
-        scores.setName("resultScoresButton");
+        JButton scores = button("My Scores");
+        scores.setName("resultMyScoresButton");
         scores.setBackground(Theme.ACCENT);
         scores.setForeground(Theme.TEXT);
-        scores.addActionListener(e -> showScores(RESULT));
+        scores.addActionListener(e -> showMyScores(RESULT));
+        JButton back = button("Back");
+        back.setName("resultBackButton");
+        back.setBackground(Theme.ACCENT);
+        back.setForeground(Theme.TEXT);
+        back.addActionListener(e -> leaveToDashboard());
 
-        p.add(gap(70));
+        p.add(gap(50));
         p.add(head);
-        p.add(gap(30));
+        p.add(gap(24));
         p.add(scoreLabel);
         p.add(gap(4));
         p.add(percentLabel);
-        p.add(gap(24));
+        p.add(gap(20));
         p.add(messageLabel);
         p.add(gap(8));
         p.add(savedLabel);
-        p.add(gap(40));
+        p.add(gap(28));
         p.add(again);
         p.add(gap(12));
         p.add(scores);
+        p.add(gap(12));
+        p.add(back);
         return p;
     }
 
@@ -235,7 +284,7 @@ public class QuizPanel extends JPanel {
         JPanel p = new JPanel(new BorderLayout(0, 12));
         p.setBackground(Theme.BACKGROUND);
         p.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        JLabel head = new JLabel("High Scores", SwingConstants.CENTER);
+        JLabel head = new JLabel("My Scores", SwingConstants.CENTER);
         head.setFont(new Font("SansSerif", Font.BOLD, 26));
         head.setForeground(Theme.PRIMARY);
         scoresArea.setName("scoresArea");
@@ -253,7 +302,7 @@ public class QuizPanel extends JPanel {
     // ---------------------------------------------------------------- actions
 
     private void startQuiz() {
-        manager.startQuiz(nameField.getText());
+        manager.startQuiz(playerName);
         showQuestion();
         cards.show(deck, QUESTION);
     }
@@ -352,23 +401,47 @@ public class QuizPanel extends JPanel {
         }
     }
 
-    private void showScores(String backTo) {
+    /** Only this user's results, newest first, without a name column. */
+    private void showMyScores(String backTo) {
         scoresBackCard = backTo;
         StringBuilder sb = new StringBuilder();
         try {
-            List<QuizResult> top = storage.getTopResults(10);
-            if (top.isEmpty()) {
-                sb.append("No scores yet. Play a quiz first!");
+            List<QuizResult> mine = storage.getResultsForUser(playerName);
+            if (mine.isEmpty()) {
+                sb.append("No scores yet");
             }
-            int rank = 1;
-            for (QuizResult r : top) {
-                sb.append(rank++).append(". ").append(r).append("\n");
+            for (QuizResult r : mine) {
+                sb.append(String.format("%-7s %4d%%   %s%n",
+                        r.getCorrect() + "/" + r.getTotal(), Math.round(r.getPercentage()), r.getDate()));
             }
         } catch (IOException e) {
             sb.append("Could not read scores: ").append(e.getMessage());
         }
         scoresArea.setText(sb.toString());
         cards.show(deck, SCORES);
+    }
+
+    /** Ask before leaving a quiz in progress. Leaving does not save a score. */
+    private void confirmLeaveQuiz() {
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Leave the quiz? Your progress will be lost",
+                "Leave quiz",
+                JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            leaveToDashboard();
+        }
+    }
+
+    /**
+     * Close the quiz dialog and return to the Dashboard, or close the standalone
+     * quiz window.
+     */
+    private void leaveToDashboard() {
+        Window window = SwingUtilities.getWindowAncestor(this);
+        if (window != null) {
+            window.dispose();
+        }
     }
 
     // ---------------------------------------------------------------- helpers

@@ -1,5 +1,5 @@
 // Programming Language Learning App - Dashboard Module (TMF 2954 Project)
-// Creator: Member 3 (Vivian Ostavia, 101298)
+// Creator: Vivian Ostavia, 101298
 // Purpose: Provides the main application dashboard, displaying learning
 // progress, quiz information, gamification points, stars, and navigation
 // to the Learning Module, Quiz Module, and Logout functionality.
@@ -23,6 +23,10 @@ public class Dashboard extends JFrame {
     private final Color DARK = Color.decode("#333333");
     private final Color GREY = Color.decode("#888888");
     private final Gamification gamification = new Gamification();
+    // Quiz and Leaderboard
+    private final ScoreStorage scoreStorage = new FileScoreStorage("scores.txt");
+    private LeaderboardPanel leaderboard;
+    private JLabel quizScoreLabel;
 
     public Dashboard(User user, UserStorage storage) {
 
@@ -64,7 +68,7 @@ public class Dashboard extends JFrame {
         header.add(Box.createVerticalStrut(5));
         header.add(subtitle);
 
-            return header;
+        return header;
     }
 
     // Main content
@@ -89,8 +93,14 @@ public class Dashboard extends JFrame {
         cards.setBackground(BLUSH);
         cards.setMaximumSize(new Dimension(Integer.MAX_VALUE, 175));
         cards.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         cards.add(createCard("Lessons", "0 / 10", PINK));
-        cards.add(createCard("Quiz Score", "0%", GREEN));
+
+        JPanel quizCard = createCard(
+                "Quiz Score", latestQuizScore(), GREEN);
+        quizScoreLabel = (JLabel) quizCard.getComponent(2);
+        cards.add(quizCard);
+
         cards.add(createCard("Total Points", "0", SOFT_PINK));
         cards.add(createCard("Total Stars", "0", GREEN));
 
@@ -130,7 +140,16 @@ public class Dashboard extends JFrame {
         progressPanel.add(Box.createVerticalStrut(15));
         progressPanel.add(continueButton);
 
-        main.add(progressPanel);
+        // Center content
+        JPanel center = new JPanel(new BorderLayout(15, 20));
+        center.setOpaque(false);
+        center.add(cards, BorderLayout.NORTH);
+        center.add(progressPanel, BorderLayout.CENTER);
+
+        leaderboard = new LeaderboardPanel(scoreStorage);
+        center.add(leaderboard, BorderLayout.SOUTH);
+
+        main.add(center, BorderLayout.CENTER);
 
         return main;
     }
@@ -253,15 +272,42 @@ public class Dashboard extends JFrame {
     // Open Quiz Module
     private void openQuiz() {
 
-        ScoreStorage storage = new FileScoreStorage("scores.txt");
-        QuizManager manager = new QuizManager(QuestionBank.getQuestions(), storage);
+        QuizManager manager = new QuizManager(
+                QuestionBank.getQuestions(), scoreStorage);
+
         JDialog dialog = new JDialog(this, "Quiz", true);
+
         dialog.setContentPane(
-                new QuizPanel(manager, storage, gamification));
+                new QuizPanel(
+                        manager,
+                        scoreStorage,
+                        currentUser.getUsername(),
+                        gamification));
+
         AppConfig.applyDialogSettings(dialog);
         dialog.setVisible(true);
 
+        leaderboard.refresh();
+        quizScoreLabel.setText(latestQuizScore());
+
         refreshGamificationDisplay();
+    }
+
+    // Latest quiz percentage of the logged-in user
+    private String latestQuizScore() {
+        try {
+            java.util.List<QuizResult> mine = scoreStorage.getResultsForUser(
+                    currentUser.getUsername());
+
+            if (!mine.isEmpty()) {
+                return Math.round(
+                        mine.get(0).getPercentage()) + "%";
+            }
+        } catch (java.io.IOException e) {
+            // Keep 0% if scores cannot be read.
+        }
+
+        return "0%";
     }
 
     // Run application
