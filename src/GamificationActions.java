@@ -1,6 +1,6 @@
 
 // Programming Language Learning App - Gamification Interface (TMF 2954 Project)
-// Creator: Member 3 (Vivian Ostavia, 101298)
+// Creator: Vivian Ostavia (101298)
 // Purpose: Defines the operations for managing lesson completion, quiz results,
 // points, stars, and unlock badge
 
