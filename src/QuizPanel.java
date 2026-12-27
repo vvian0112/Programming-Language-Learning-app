@@ -1,6 +1,6 @@
 // Programming Language Learning App - Quiz Module (TMF 2954 Project)
 // Creator: Member 2 (Noami Anak Zainie, 100135)
-// Tester : Member 3 (add name)
+// Tester : Member 3 (Vivian Ostavia, 101298)
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -41,6 +41,9 @@ public class QuizPanel extends JPanel {
 
     private final QuizManager manager;
     private final ScoreStorage storage;
+
+    private final Gamification gamification; // game
+
     private final String playerName;
     private final CardLayout cards = new CardLayout();
     private final JPanel deck = new JPanel(cards);
@@ -59,22 +62,58 @@ public class QuizPanel extends JPanel {
     private final JLabel savedLabel = new JLabel(" ");
     private final JTextArea scoresArea = text(14, Font.PLAIN);
     private String scoresBackCard = START;
-    private boolean locked;                 // true after the current question was answered
+    private boolean locked; // true after the current question was answered
+
+    // public QuizPanel(QuizManager manager, ScoreStorage storage) {
+    // this.manager = manager;
+    // this.storage = storage;
+    // setLayout(new BorderLayout());
+    // setPreferredSize(new Dimension(WIDTH, HEIGHT));
+    // deck.add(buildStart(), START);
+    // deck.add(buildQuestion(), QUESTION);
+    // deck.add(buildResult(), RESULT);
+    // deck.add(buildScores(), SCORES);
+    // add(deck, BorderLayout.CENTER);
+    // cards.show(deck, START);
+    // }
 
     public QuizPanel(QuizManager manager, ScoreStorage storage) {
-        this(manager, storage, "Player");
+        this(manager, storage, "Player", null);
     }
 
-    public QuizPanel(QuizManager manager, ScoreStorage storage, String playerName) {
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            Gamification gamification) {
+        this(manager, storage, "Player", gamification);
+    }
+
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            String playerName) {
+        this(manager, storage, playerName, null);
+    }
+
+    public QuizPanel(QuizManager manager, ScoreStorage storage,
+            String playerName, Gamification gamification) {
+
         this.manager = manager;
         this.storage = storage;
-        this.playerName = (playerName == null || playerName.trim().isEmpty()) ? "Player" : playerName.trim();
+        this.gamification = gamification;
+
+        this.playerName = (playerName == null || playerName.trim().isEmpty())
+                ? "Player"
+                : playerName.trim();
+
+        if (this.gamification != null) {
+            this.manager.addListener(this.gamification);
+        }
+
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
+
         deck.add(buildStart(), START);
         deck.add(buildQuestion(), QUESTION);
         deck.add(buildResult(), RESULT);
         deck.add(buildScores(), SCORES);
+
         add(deck, BorderLayout.CENTER);
         cards.show(deck, START);
     }
@@ -280,7 +319,7 @@ public class QuizPanel extends JPanel {
         locked = false;
         answerPanel.removeAll();
 
-        String[] options = q.getOptions();          // buttons, or null for a typed answer
+        String[] options = q.getOptions(); // buttons, or null for a typed answer
         if (options != null) {
             for (int i = 0; i < options.length; i++) {
                 final int choice = i;
@@ -288,7 +327,8 @@ public class QuizPanel extends JPanel {
                 b.setName("option" + i);
                 b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
                 b.addActionListener(e -> {
-                    if (locked) return;
+                    if (locked)
+                        return;
                     answered(manager.submitAnswer(choice), b);
                 });
                 answerPanel.add(b);
@@ -302,7 +342,8 @@ public class QuizPanel extends JPanel {
             submit.setName("submitButton");
             submit.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
             submit.addActionListener(e -> {
-                if (locked) return;
+                if (locked)
+                    return;
                 field.setEditable(false);
                 answered(manager.submitAnswer(field.getText()), null);
             });
@@ -316,15 +357,15 @@ public class QuizPanel extends JPanel {
     }
 
     private void answered(boolean correct, JButton chosen) {
-        locked = true;                                   // ignore further clicks on this question
+        locked = true; // ignore further clicks on this question
         Question q = manager.getCurrentQuestion();
         for (Component c : answerPanel.getComponents()) {
             if (c instanceof JButton && ((JButton) c).getText().equals(q.getCorrectAnswerText())) {
-                c.setBackground(Theme.CORRECT);          // show the right option in green
+                c.setBackground(Theme.CORRECT); // show the right option in green
             }
         }
         if (chosen != null && !correct) {
-            chosen.setBackground(Theme.WRONG);           // show the wrong choice in red
+            chosen.setBackground(Theme.WRONG); // show the wrong choice in red
         }
         if (correct) {
             feedbackLabel.setText("Correct!");
@@ -392,7 +433,10 @@ public class QuizPanel extends JPanel {
         }
     }
 
-    /** Close the quiz dialog and return to the Dashboard, or close the standalone quiz window. */
+    /**
+     * Close the quiz dialog and return to the Dashboard, or close the standalone
+     * quiz window.
+     */
     private void leaveToDashboard() {
         Window window = SwingUtilities.getWindowAncestor(this);
         if (window != null) {
